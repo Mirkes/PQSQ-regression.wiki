@@ -67,6 +67,6 @@ Angle with Pure for specified number of observations
 
 <img src='https://github.com/Mirkes/PQSQ-regression/blob/master/figs/Times.png' height=400 />
 
-
 <img src='https://github.com/Mirkes/PQSQ-regression/blob/master/figs/Angles.png' height=400 />
 
+As we can see the time consumption of L1LinearRegression grows approximately order faster than for PQSQ regression. Expected time for 10 times greater database is 10 time more but observed increasing is slightly less. This means that PQSQ regression can be applied for big databases when L1 regression cannot be.
