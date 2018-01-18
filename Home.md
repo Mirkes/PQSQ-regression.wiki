@@ -30,43 +30,38 @@ We can see that usual regression is the worst possible solution but all other ar
 
 Accuracy of regression reproduction and time consumption
 <table>
-<tr><td>|c|Model </td><td> c|Intercept </td><td>c|Coefficient </td><td>c|Angle with {Pure (degree)</td><td>c|Calculation time (ms)</td></tr>
-<tr><td>Pure </td><td> 1.0000 </td><td> -2.0000 </td><td> 0.0000 </td><td> </td></tr>
-<tr><td>L2 </td><td> 0.3328 </td><td> -0.7891 </td><td> 25.1587 </td><td> 0.0096</td></tr>
-<tr><td>L1 </td><td> 0.9900 </td><td> -1.9836 </td><td> 0.1896 </td><td> 0.7121</td></tr>
-<tr><td>PQSQ L2 </td><td> 1.0149 </td><td> -2.0293 </td><td> 0.3320 </td><td> 0.2546</td></tr>
-<tr><td>PQSQ L1 </td><td> 1.0149 </td><td> -2.0293 </td><td> 0.3320 </td><td> 0.3740</td></tr>
-<tr><td>PQSQ L0.5 </td><td> 1.0149 </td><td> -2.0293 </td><td> 0.3320 </td><td> 0.4082</td></tr>
+<tr align="centre"><td>Model</td><td>Intercept</td><td>Coefficient</td><td>Angle with Pure (degree)</td><td>Calculation time (ms)</td></tr>
+<tr align="right"><td align="left">Pure </td><td> 1.0000 </td><td> -2.0000 </td><td> 0.0000 </td><td> </td></tr>
+<tr align="right"><td align="left">L2 </td><td> 0.3328 </td><td> -0.7891 </td><td> 25.1587 </td><td> 0.0096</td></tr>
+<tr align="right"><td align="left">L1 </td><td> 0.9900 </td><td> -1.9836 </td><td> 0.1896 </td><td> 0.7121</td></tr>
+<tr align="right"><td align="left">PQSQ L2 </td><td> 1.0149 </td><td> -2.0293 </td><td> 0.3320 </td><td> 0.2546</td></tr>
+<tr align="right"><td align="left">PQSQ L1 </td><td> 1.0149 </td><td> -2.0293 </td><td> 0.3320 </td><td> 0.3740</td></tr>
+<tr align="right"><td align="left">PQSQ L0.5 </td><td> 1.0149 </td><td> -2.0293 </td><td> 0.3320 </td><td> 0.4082</td></tr>
+</table>
+
+We can see that usual regression is fastest and least accurate. L1 regression if slowest but the most accurate. However, all versions of PQSQ regression are are at least twice faster and jhave approximately the same accuracy.
+
+Tables below presents comparison of the same regressions for different number of observations with the same fraction of outliers.
+
+Time consumption for different number of observations
+<table>
+<tr align="centre"><td rowspan=2 align="centre">Model</td><td colspan=4>Time consumption for specified number of observations for 1D data </td></tr>
+<tr align="right"><td>100 </td><td> 1,000</td><td>10,000 </td><td> 100,000</td></tr>
+<tr align="right"><td align="left">L2 </td><td> 0.0063 </td><td> 0.0017 </td><td> 0.1705 </td><td> 2.9503</td></tr>
+<tr align="right"><td align="left">L1 </td><td> 0.7152 </td><td> 0.5709 </td><td> 22.9928 </td><td> 475.8805</td></tr>
+<tr align="right"><td align="left">PQSQ L2 </td><td> 0.1931 </td><td> 0.0425 </td><td> 1.0700 </td><td> 8.8527</td></tr>
+<tr align="right"><td align="left">PQSQ L1 </td><td> 0.2778 </td><td> 0.0524 </td><td> 1.9054 </td><td> 16.9613</td></tr>
+<tr align="right"><td align="left">PQSQ L0.5 </td><td> 0.3059 </td><td> 0.0598 </td><td> 1.6563 </td><td> 16.7613</td></tr>
 </table>
 
 
-\begin{table}
-\caption{Time consumption for different number of observations}\label{Table2}
-\begin{tabular}{|l|r|r|r|r|}
-\hline
-  & \multicolumn{4}{c|}{Time consumption for specified number of }\\
-\multicolumn{1}{|c|}{Model} & \multicolumn{4}{c|}{observations for 1D data} \\
-  & \multicolumn{1}{c|}{100} & \multicolumn{1}{c|}{1,000} & \multicolumn{1}{c|}{10,000} & \multicolumn{1}{c|}{100,000} \\\hline
-L2 & 0.0063 & 0.0017 & 0.1705 & 2.9503\\\hline
-L1 & 0.7152 & 0.5709 & 22.9928 & 475.8805\\\hline
-PQSQ L2 & 0.1931 & 0.0425 & 1.0700 & 8.8527\\\hline
-PQSQ L1 & 0.2778 & 0.0524 & 1.9054 & 16.9613\\\hline
-PQSQ L0.5 & 0.3059 & 0.0598 & 1.6563 & 16.7613\\\hline
-\end{tabular}
-\end{table}
-
-\begin{table}
-\caption{Time consumption for different number of observations}\label{Table3}
-\begin{tabular}{|l|r|r|r|r|}
-\hline
-  & \multicolumn{4}{c|}{Angle with Pure for specified number of }\\
-\multicolumn{1}{|c|}{Model} & \multicolumn{4}{c|}{observations for 1D data} \\
-  & \multicolumn{1}{c|}{100} & \multicolumn{1}{c|}{1,000} & \multicolumn{1}{c|}{10,000} & \multicolumn{1}{c|}{100,000} \\\hline
-  
-L2 & 25.1587 & 20.4163 & 20.9914 & 21.0732\\\hline
-L1 & 0.1896 & 0.5761 & 0.4811 & 0.4606\\\hline
-PQSQ L2 & 0.3320 & 0.0839 & 0.0120 & 0.0074\\\hline
-PQSQ L1 & 0.3320 & 0.0906 & 0.0165 & 0.0080\\\hline
-PQSQ L0.5 & 0.3320 & 0.0917 & 0.0172 & 0.0081\\\hline
-\end{tabular}
-\end{table}
+Angle with Pure for specified number of observations
+<table>
+<tr align="centre"><td rowspan=2 align="centre">Model</td><td colspan=4> Angle with Pure for specified number of observations for 1D data </td></tr>
+<tr align="right"><td>100 </td><td> 1,000</td><td>10,000 </td><td> 100,000</td></tr>
+<tr align="right"><td align="left">L2 </td><td> 25.1587 </td><td> 20.4163 </td><td> 20.9914 </td><td> 21.0732</td></tr>
+<tr align="right"><td align="left">L1 </td><td> 0.1896 </td><td> 0.5761 </td><td> 0.4811 </td><td> 0.4606</td></tr>
+<tr align="right"><td align="left">PQSQ L2 </td><td> 0.3320 </td><td> 0.0839 </td><td> 0.0120 </td><td> 0.0074</td></tr>
+<tr align="right"><td align="left">PQSQ L1 </td><td> 0.3320 </td><td> 0.0906 </td><td> 0.0165 </td><td> 0.0080</td></tr>
+<tr align="right"><td align="left">PQSQ L0.5 </td><td> 0.3320 </td><td> 0.0917 </td><td> 0.0172 </td><td> 0.0081</td></tr>
+</table>
