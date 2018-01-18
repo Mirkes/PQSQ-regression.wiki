@@ -18,6 +18,42 @@ PQSQ function can be used to approximate spheres in various metrics. For example
 
 <img src='https://github.com/Mirkes/PQSQ-regression/blob/master/figs/ApprL1Circle.png' height=300 />
 
-PQSQ regularized regression works just as regularized regression based on _L_<sub>1</sub>-norm (lasso) by confining the regression coefficients to a sphere of certain radius:
+## Comparison with usual regression
 
-<img src='https://github.com/Mirkes/PQSQ-regularized-regression/blob/master/For%20paper/PQSQLasso.png' height=400 />
+Graph blow shows standard _L_<sub>2</sub> regression, _L_<sub>1</sub> regression (we use following implementation []()) and three versions of PQSQ regressions with different majorant functions.
+
+<img src='https://github.com/Mirkes/PQSQ-regression/blob/master/figs/AllLines.png' height=300 />
+
+
+
+
+\begin{table}
+\caption{Time consumption for different number of observations}\label{Table2}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+  & \multicolumn{4}{c|}{Time consumption for specified number of }\\
+\multicolumn{1}{|c|}{Model} & \multicolumn{4}{c|}{observations for 1D data} \\
+  & \multicolumn{1}{c|}{100} & \multicolumn{1}{c|}{1,000} & \multicolumn{1}{c|}{10,000} & \multicolumn{1}{c|}{100,000} \\\hline
+L2 & 0.0063 & 0.0017 & 0.1705 & 2.9503\\\hline
+L1 & 0.7152 & 0.5709 & 22.9928 & 475.8805\\\hline
+PQSQ L2 & 0.1931 & 0.0425 & 1.0700 & 8.8527\\\hline
+PQSQ L1 & 0.2778 & 0.0524 & 1.9054 & 16.9613\\\hline
+PQSQ L0.5 & 0.3059 & 0.0598 & 1.6563 & 16.7613\\\hline
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{Time consumption for different number of observations}\label{Table3}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+  & \multicolumn{4}{c|}{Angle with Pure for specified number of }\\
+\multicolumn{1}{|c|}{Model} & \multicolumn{4}{c|}{observations for 1D data} \\
+  & \multicolumn{1}{c|}{100} & \multicolumn{1}{c|}{1,000} & \multicolumn{1}{c|}{10,000} & \multicolumn{1}{c|}{100,000} \\\hline
+  
+L2 & 25.1587 & 20.4163 & 20.9914 & 21.0732\\\hline
+L1 & 0.1896 & 0.5761 & 0.4811 & 0.4606\\\hline
+PQSQ L2 & 0.3320 & 0.0839 & 0.0120 & 0.0074\\\hline
+PQSQ L1 & 0.3320 & 0.0906 & 0.0165 & 0.0080\\\hline
+PQSQ L0.5 & 0.3320 & 0.0917 & 0.0172 & 0.0081\\\hline
+\end{tabular}
+\end{table}
