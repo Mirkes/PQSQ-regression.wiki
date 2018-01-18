@@ -41,7 +41,7 @@ Accuracy of regression reproduction and time consumption
 
 We can see that usual regression is fastest and least accurate. L1 regression if slowest but the most accurate. However, all versions of PQSQ regression are are at least twice faster and jhave approximately the same accuracy.
 
-Tables below presents comparison of the same regressions for different number of observations with the same fraction of outliers.
+Tables below presents comparison of the same regressions for different number of observations with the same fraction of outliers. Graphics representation of the same data are presented below tables.
 
 Time consumption for different number of observations
 <table>
@@ -54,7 +54,6 @@ Time consumption for different number of observations
 <tr align="right"><td align="left">PQSQ L0.5 </td><td> 0.3059 </td><td> 0.0598 </td><td> 1.6563 </td><td> 16.7613</td></tr>
 </table>
 
-
 Angle with Pure for specified number of observations
 <table>
 <tr align="centre"><td rowspan=2 align="centre">Model</td><td colspan=4> Angle with Pure for specified number of observations for 1D data </td></tr>
@@ -65,3 +64,9 @@ Angle with Pure for specified number of observations
 <tr align="right"><td align="left">PQSQ L1 </td><td> 0.3320 </td><td> 0.0906 </td><td> 0.0165 </td><td> 0.0080</td></tr>
 <tr align="right"><td align="left">PQSQ L0.5 </td><td> 0.3320 </td><td> 0.0917 </td><td> 0.0172 </td><td> 0.0081</td></tr>
 </table>
+
+<img src='https://github.com/Mirkes/PQSQ-regression/blob/master/figs/Times.png' height=400 />
+
+
+<img src='https://github.com/Mirkes/PQSQ-regression/blob/master/figs/Angles.png' height=400 />
+
