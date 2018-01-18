@@ -6,7 +6,7 @@ Welcome to the PQSQ-regression wiki! Here you have short introduction into PQSQ-
 
 PQSQ-based regression is a solution of the following optimization problem
 
-<img src="https://github.com/Mirkes/PQSQ-regression/blob/master/figs/formula.png" height=100/>
+<img src="https://github.com/Mirkes/PQSQ-regression/blob/master/figs/formula.png" height=50/>
 
 where _N_ is the number of data points, _m_ is the number of attributes, _x_ are dependent and _y_ is independent variables, _&beta;_ are regression coefficients, and _u_(_x_) is a piecewise quadratic function to penalise the absolute values of deviation of regression output from observed value. _u_(_x_) can imitate _L_<sub>1</sub> norm for Least Absolute Deviation regression or any other penalty function. Solution of this problem can be found by iterations; at each iteration a simply modified system of linear equations for usual regression is solved. Convergence of the algorithm is guaranteed by the general theory of the cones of minorant functions.
 
