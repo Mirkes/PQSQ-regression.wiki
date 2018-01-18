@@ -20,11 +20,24 @@ PQSQ function can be used to approximate spheres in various metrics. For example
 
 ## Comparison with usual regression
 
-Graph blow shows standard _L_<sub>2</sub> regression, _L_<sub>1</sub> regression (we use following implementation []()) and three versions of PQSQ regressions with different majorant functions.
+Graph blow shows standard _L_<sub>2</sub> regression, _L_<sub>1</sub> regression (we use following implementation [L1LinearRegression](http://www4.ncsu.edu/~drbohnen/AppData/m-files_files/L1LinearRegression.m
+***
+)) and three versions of PQSQ regressions with different majorant functions.
 
-<img src='https://github.com/Mirkes/PQSQ-regression/blob/master/figs/AllLines.png' height=300 />
+<img src='https://github.com/Mirkes/PQSQ-regression/blob/master/figs/AllLines.png' height=400 />
 
+We can see that usual regression is the worst possible solution but all other are not distinguishable. Table below presents more detailed comparison. Pure is regression which is used to generate data.
 
+Accuracy of regression reproduction and time consumption
+<table>
+<tr><td>|c|Model </td><td> c|Intercept </td><td>c|Coefficient </td><td>c|Angle with {Pure (degree)</td><td>c|Calculation time (ms)</td></tr>
+<tr><td>Pure </td><td> 1.0000 </td><td> -2.0000 </td><td> 0.0000 </td><td> </td></tr>
+<tr><td>L2 </td><td> 0.3328 </td><td> -0.7891 </td><td> 25.1587 </td><td> 0.0096</td></tr>
+<tr><td>L1 </td><td> 0.9900 </td><td> -1.9836 </td><td> 0.1896 </td><td> 0.7121</td></tr>
+<tr><td>PQSQ L2 </td><td> 1.0149 </td><td> -2.0293 </td><td> 0.3320 </td><td> 0.2546</td></tr>
+<tr><td>PQSQ L1 </td><td> 1.0149 </td><td> -2.0293 </td><td> 0.3320 </td><td> 0.3740</td></tr>
+<tr><td>PQSQ L0.5 </td><td> 1.0149 </td><td> -2.0293 </td><td> 0.3320 </td><td> 0.4082</td></tr>
+</table>
 
 
 \begin{table}
